@@ -1,6 +1,6 @@
 # k-industry-bacnet
 
-K1845 · 楼宇点位读取 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1845 · 楼宇点位读取 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 BACnet 楼宇自控点位读取，校验对象类型 (AI/AO/AV/BI/BO)、实例号边界与状态位 (FAULT/OUT_OF_SERVICE)，故障读数绝不当作零值。
 
@@ -11,7 +11,7 @@ BACnet 楼宇自控点位读取，校验对象类型 (AI/AO/AV/BI/BO)、实例�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import industry_bacnet;`：
 
 ```sh
-k add kense-labs/k-industry-bacnet --version "^0.1.0"
+k add kense-labs/k-industry-bacnet --version "^0.1.1"
 k lock
 k audit
 ```
