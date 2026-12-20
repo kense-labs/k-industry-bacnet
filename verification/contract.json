@@ -1,0 +1,8 @@
+{
+  "scope": "BACnet 楼宇自控点位读取，校验对象类型 (AI/AO/AV/BI/BO)、实例号边界与状态位 (FAULT/OUT_OF_SERVICE)，故障读数绝不当作零值。",
+  "domain": "对象类型、实例号与状态标志位共 24 组 BACnet 点位读取验证。",
+  "mutant": [
+    "    if (status_flags & 10) != 0 {",
+    "    if (status_flags & 2) != 0 {"
+  ]
+}
