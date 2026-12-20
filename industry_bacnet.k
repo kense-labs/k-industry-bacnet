@@ -1,7 +1,7 @@
 namespace industry_bacnet;
 
 import std;
-import .internal.core;
+import .internal.industry_bacnet_core;
 
 struct BacnetPoint {
     ok:            bool = false,
@@ -19,7 +19,7 @@ fn bacnet_diagnostic(rc: i64) -> const u8[:] {
 
 fn read_point(obj_type: i64, instance: i64, present_val: i64, status_flags: i64) -> BacnetPoint {
     // status_flags: bit0=IN_ALARM, bit1=FAULT(2), bit2=OVERRIDDEN, bit3=OUT_OF_SERVICE(8)
-    if !core::valid_obj_type(obj_type) || instance < 0 || instance > 4194302 {
+    if !industry_bacnet_core::valid_obj_type(obj_type) || instance < 0 || instance > 4194302 {
         return BacnetPoint { ok: false, rc: 1, .. };
     }
     if (status_flags & 10) != 0 {
