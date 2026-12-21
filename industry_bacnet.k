@@ -11,13 +11,13 @@ struct BacnetPoint {
     present_value: i64  = 0,
 }
 
-fn bacnet_diagnostic(rc: i64) -> const u8[:] {
+inline fn bacnet_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_bacnet_object_or_instance"; }
     return "point_fault_or_out_of_service";
 }
 
-fn read_point(obj_type: i64, instance: i64, present_val: i64, status_flags: i64) -> BacnetPoint {
+inline fn read_point(obj_type: i64, instance: i64, present_val: i64, status_flags: i64) -> BacnetPoint {
     // status_flags: bit0=IN_ALARM, bit1=FAULT(2), bit2=OVERRIDDEN, bit3=OUT_OF_SERVICE(8)
     if !industry_bacnet_core::valid_obj_type(obj_type) || instance < 0 || instance > 4194302 {
         return BacnetPoint { ok: false, rc: 1, .. };
